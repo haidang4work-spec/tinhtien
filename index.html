@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ghi khoản đã ứng, chia tiền theo người và chốt chi tiêu cho chuyến đi của cả nhóm.">
+  <title>Đi Chung – Sổ chi tiêu chuyến đi</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="bar"><div class="wrap bar-inner">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38"><span>Đi Chung</span></a>
+    <span class="bar-note">Sổ chi tiêu chuyến đi</span>
+    <button class="button outline" id="share" hidden>Sao chép link mời</button>
+  </div></header>
+  <main class="wrap" id="main">
+    <section class="welcome" id="welcome">
+      <div class="welcome-copy">
+        <p class="eyebrow">Sổ chi tiêu dùng chung</p>
+        <h1>Đi cùng nhau.<br><em>Chia tiền dễ dàng.</em></h1>
+        <p class="intro">Cùng ghi các khoản đã ứng trong chuyến đi. Khi cần chốt, cả nhóm biết ai cần chuyển bao nhiêu và chuyển cho ai.</p>
+      </div>
+      <section class="form-card">
+        <h2>Tạo chuyến đi</h2>
+        <form id="create-form">
+          <label>Tên chuyến đi<input name="name" maxlength="70" placeholder="Ví dụ Đà Lạt cuối tuần" required></label>
+          <label>Tên của bạn<input name="person" maxlength="48" placeholder="Tên hoặc biệt danh" required></label>
+          <button type="submit" class="button primary full">Tạo sổ chi tiêu</button>
+          <p class="form-note">Bạn có thể thêm thành viên ngay cả khi chuyến đi đã bắt đầu.</p>
+          <p class="error" role="alert" hidden></p>
+        </form>
+      </section>
+    </section>
+    <section id="loading" class="panel standalone" role="status" hidden>Đang mở chuyến đi…</section>
+    <section id="load-error" class="panel standalone" hidden>
+      <h1>Chưa mở được chuyến đi</h1><p id="load-message"></p>
+      <button class="button primary" id="retry">Thử lại</button>
+      <a class="button outline" href="/">Về trang đầu</a>
+    </section>
+    <div id="dashboard" hidden>
+      <section class="trip-hero">
+        <div><p class="eyebrow">Chuyến đi của nhóm</p><h1 id="trip-name"></h1>
+        <p id="trip-count" class="trip-meta"></p></div>
+        <div class="total"><div>Tổng chi tiêu</div><strong id="trip-total"></strong></div>
+      </section>
+      <nav class="tabs" aria-label="Mục trong chuyến đi">
+        <button data-tab="expenses" aria-current="page">Chi tiêu</button>
+        <button data-tab="people">Thành viên</button>
+        <button data-tab="settle">Chốt tiền</button>
+      </nav>
+      <p id="sync-error" class="error" role="status" hidden></p>
+      <section id="content"></section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
